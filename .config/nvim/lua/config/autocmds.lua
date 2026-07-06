@@ -29,8 +29,8 @@ end
 
 flash_hl()
 
-autocmd("ColorScheme", {
-  group = flash_group,
-  callback = flash_hl,
-  desc = "Override Flash label highlights",
-})
+-- autocmd("ColorScheme", {
+--   group = flash_group,
+--   callback = flash_hl,
+--   desc = "Override Flash label highlights",
+-- })

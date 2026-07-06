@@ -6,8 +6,8 @@ local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
 -- NVIM-Surround: use commands like `ysarB` for: [hello] -> {[hello]}
-keymap({ "v", "o" }, "ir", "i[", { desc = "[] block" })
-keymap({ "v", "o" }, "ar", "a[", { desc = "[] block" })
+-- keymap({ "v", "o" }, "ir", "i[", { desc = "[] block" })
+-- keymap({ "v", "o" }, "ar", "a[", { desc = "[] block" })
 -- keymap({ "v", "o" }, "ia", "i<", { desc = "<> block" })
 -- keymap({ "v", "o" }, "aa", "a<", { desc = "<> block" })
 

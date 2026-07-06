@@ -4,6 +4,9 @@ return {
   opts = {
     -- see https://github.com/nvim-mini/mini.surround?tab=readme-ov-file#default-config
 
+    custom_surroundings = {
+      r = { input = { "%b[word]", "^.%s*().-()%s*.$" }, output = { left = "[", right = "]" } },
+    },
     -- Duration (in ms) of highlight when calling `MiniSurround.highlight()`
     highlight_duration = 1000,
 
