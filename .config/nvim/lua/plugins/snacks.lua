@@ -11,6 +11,9 @@ return {
       },
       enter = true,
     },
+
+    -- smooth scrolling
+    scroll = { enabled = false },
     dashboard = {
       row = 1,
       preset = {
