@@ -8,10 +8,9 @@
     "codesearch": true,
   },
   "plugin": [
-    "cc-safety-net",
     "@cortexkit/opencode-magic-context@latest",
     "@cortexkit/aft-opencode@latest",
-    "oh-my-opencode-slim",
+    // "@cortexkit/opencode-anthropic-auth",
     "superpowers@git+https://github.com/obra/superpowers.git",
     [
       "@plannotator/opencode@latest",
@@ -21,8 +20,9 @@
       },
     ],
     "./plugins/caveman/plugin.js",
-
-    // "@cortexkit/aft-opencode@latest"
+    "opencode-vibeguard",
+    "oh-my-opencode-slim",
+    "cc-safety-net",
   ],
   "mcp": {
     // "caveman-shrink": {

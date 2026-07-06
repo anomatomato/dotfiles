@@ -9,6 +9,10 @@
     "enabled": true,
   },
   "plugin": [
+    [
+      "vimcode@git+https://github.com/oribarilan/vimcode.git#v0.13.0",
+      { "updateCheck": true },
+    ],
     "@cortexkit/opencode-magic-context@latest",
     "oh-my-opencode-slim",
     "@cortexkit/aft-opencode@latest",

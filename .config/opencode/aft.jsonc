@@ -1,11 +1,17 @@
 {
+  "$schema": "https://raw.githubusercontent.com/cortexkit/aft/master/assets/aft.schema.json",
   // // Replace the host harness's built-in tools (read/write/edit/apply_patch/grep/etc.)
   // // with AFT-enhanced versions. Default: true. Set to false to use aft_ prefix on all
   // // tools instead — useful when you want to keep the harness defaults and access AFT
   // // tools alongside them under explicit names.
   "hoist_builtin_tools": true,
+
+  "bash": {
+    "pty": true,
+  },
   //
   // // Auto-format files after every edit. Default: true
+
   // "format_on_edit": true,
   //
   // // Auto-validate after edits: "syntax" (tree-sitter, fast) or "full" (runs type checker)

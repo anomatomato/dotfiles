@@ -98,7 +98,7 @@
     },
   },
   "tmux": {
-    "enabled": true, // Enable pane monitoring
+    "enabled": false, // Enable pane monitoring
     "layout": "main-vertical",
     "main_pane_size": 60, // Main pane size as percentage (20–80)
   },
