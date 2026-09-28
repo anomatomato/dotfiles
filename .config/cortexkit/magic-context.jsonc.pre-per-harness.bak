@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cortexkit/opencode-magic-context/master/assets/magic-context.schema.json",
+  "historian": {
+    "model": "opencode-go/gpt-5.6-luna"
+  },
+  "dreamer": {
+    "model": "opencode-go/gpt-5.6-luna",
+    "tasks": {
+      "verify": {
+        "schedule": "0 0 * * *"
+      },
+      "verify-broad": {
+        "schedule": "0 4 * * 0"
+      },
+      "curate": {
+        "schedule": "0 0 * * *"
+      },
+      "classify-memories": {
+        "schedule": "0 6 * * *"
+      },
+      "retrospective": {
+        "schedule": "0 5 * * *"
+      },
+      "maintain-docs": {
+        "schedule": ""
+      },
+      "map-memories": {
+        "schedule": "0 0 * * *"
+      },
+      "evaluate-smart-notes": {
+        "schedule": "0 0 * * *"
+      },
+      "review-user-memories": {
+        "schedule": "0 0 * * *"
+      }
+    }
+  },
+  "sidekick": {
+    "model": "opencode-go/gpt-5.6-luna"
+  },
+  "execute_threshold_tokens": {
+    "default": 120000,
+    "openai/gpt-5.3-codex": 120000,
+    "openai/gpt-5.4": 120000,
+    "openai/gpt-5.5-fast": 120000
+  }
+}
