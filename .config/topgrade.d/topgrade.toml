@@ -111,6 +111,8 @@ assume_yes = true
 "Oh-My-Zsh plugins" = "zsh -i -c 'upgrade_oh_my_zsh_custom'"
 "Mason Nvim" = "nvim --headless -c 'autocmd User MasonUpdateAllComplete quitall' -c 'MasonUpdateAll'"
 "Tree sitter Nvim" = "nvim --headless -c 'TSUpdate' -c 'qa'"
+"Magic Context" = "npx @cortexkit/magic-context@latest doctor"
+"Oh-My-Opencode-slim" = "bunx oh-my-opencode-slim@latest install --skills=yes --companion=yes --background-subagents=yes"
 
 [python]
 # enable_pip_review = true                         ###disabled by default
