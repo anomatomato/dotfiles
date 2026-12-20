@@ -1,7 +1,7 @@
 [[plugin.deps]]
 use = "ahkohd/eza-preview"
-rev = "e8fb6c8"
-hash = "c238595c801caa4f28553b9af8cf8804"
+rev = "e1504a7"
+hash = "af54fbc2848506754a21c6fc5d55ef61"
 
 [[plugin.deps]]
 use = "Lil-Dank/lazygit"
@@ -30,8 +30,8 @@ hash = "33982a6e2d6df07619a2a0fc163a0950"
 
 [[plugin.deps]]
 use = "mikavilpas/easyjump.yazi:easyjump"
-rev = "0329169"
-hash = "49625b69287597c3b8093c9f1a2f7241"
+rev = "2323d4e"
+hash = "e19be8be472a25e08c18c2bea938f400"
 
 [[plugin.deps]]
 use = "ndtoan96/ouch"
@@ -39,16 +39,11 @@ rev = "596b666"
 hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
 
 [[plugin.deps]]
-use = "AminurAlam/yazi-plugins:preview-sqlite"
-rev = "9997d5b"
-hash = "11ee002ea5080a73f2c2db5dceda50df"
-
-[[plugin.deps]]
 use = "DreamMaoMao/fg"
-rev = "b9fb819"
-hash = "7d62f2eae04f77d13a21917c169b151b"
+rev = "629ee22"
+hash = "a8957dde2e30c23a345883cf9e1e9217"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "20b47bf"
-hash = "ce320f877fe709b189433941aba747c4"
+rev = "4c8d706"
+hash = "57d33c9c6107017bf8afc8df186356c5"
