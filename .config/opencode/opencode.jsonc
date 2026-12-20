@@ -1,62 +1,97 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "experimental": {
-    "openTelemetry": false,
-  },
-  "tools": {
-    "websearch": true,
-    "codesearch": true,
-  },
-  "plugin": [
-    "@cortexkit/opencode-magic-context@latest",
-    "@cortexkit/aft-opencode@latest",
-    // "@cortexkit/opencode-anthropic-auth",
-    "superpowers@git+https://github.com/obra/superpowers.git",
-    [
-      "@plannotator/opencode@latest",
-      {
-        "workflow": "plan-agent",
-        "planningAgents": ["plan", "orchestrator"],
-      },
-    ],
-    "./plugins/caveman/plugin.js",
-    "opencode-vibeguard",
-    "oh-my-opencode-slim",
-    "cc-safety-net",
+  "permissions": [
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "codesearch",
+      "resource": "*",
+      "effect": "allow"
+    }
   ],
-  "mcp": {
-    // "caveman-shrink": {
-    //   "type": "local",
-    //   "command": ["npx", "-y", "caveman-shrink"],
-    //   "enabled": true,
-    // },
-    "zotero": {
-      "type": "local",
-      "command": ["zotero-mcp", "serve"],
-      "enabled": false,
+  "plugins": [
+    "@cortexkit/opencode-magic-context@latest",
+    "@cortexkit/aft-opencode@0.73.2",
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    {
+      "package": "@plannotator/opencode@latest",
+      "options": {
+        "workflow": "plan-agent",
+        "planningAgents": [
+          "plan",
+          "orchestrator"
+        ]
+      }
     },
-    "deepwiki": {
-      "type": "remote",
-      "url": "https://mcp.deepwiki.com/mcp",
-      "enabled": false,
-    },
-    "github": {
-      "type": "remote",
-      "url": "https://github.com/github/github-mcp-server#local-github-mcp-server",
-      "enabled": false,
-    },
+    // "opencode-vibeguard@latest",
+    "cc-safety-net@latest",
+    "opencode-dir@latest",
+    "@cortexkit/opencode-anthropic-auth@2.2.5",
+    "oh-my-opencode-slim",
+    "-opencode.tool.shell",
+    "-opencode.tool.patch"
+  ],
+  "providers": {
+    "mistral": {
+      "models": {
+        "mistral-medium-latest": {
+          "name": "Mistral Medium (latest) High Reasoning",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        }
+      }
+    }
   },
-  "agent": {
+  "mcp": {
+    "servers": {
+      "zotero": {
+        "type": "local",
+        "command": [
+          "zotero-mcp",
+          "serve"
+        ],
+        "disabled": false
+      },
+      "deepwiki": {
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp",
+        "disabled": true
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://github.com/github/github-mcp-server#local-github-mcp-server",
+        "disabled": true
+      }
+    }
+  },
+  "agents": {
     "explore": {
-      "disable": true,
+      "disabled": true
     },
     "general": {
-      "disable": true,
+      "disabled": true
     },
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "disabled": true
+    }
   },
   "lsp": true,
   "compaction": {
-    "auto": false,
-    "prune": false,
+    "auto": false
   },
+  "agent": {
+    "explore": {
+      "disable": true
+    },
+    "general": {
+      "disable": true
+    }
+  }
 }
