@@ -1,5 +1,5 @@
 configuration {
-  modes: "combi,vscode-recent,calc,sound:rofi-sound,powermenu";
+  modes: "combi,calc,sound:rofi-sound,powermenu";
   font: "JetBrainsMono Nerd Font 16";
   terminal: "ghostty";
   icon-theme: "Papirus";
