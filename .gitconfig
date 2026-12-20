@@ -1,6 +1,8 @@
 [user]
 	name = Anomatomato
   email = 55243106+anomatomato@users.noreply.github.com
+[includeIf "gitdir/i:~/TuBs/Master/1.sem/pcn/"]
+  path = ~/.gitconfig-uni
 [pull]
   rebase = true
 [init]
