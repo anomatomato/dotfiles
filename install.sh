@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+# Link the stow packages for one machine profile.
+
+# ./install.sh laptop
+
+# ./install.sh server
+
+# ./install.sh server -n (dry run: only show what would happen)
+
+set -euo pipefail
+cd "$(dirname "$0")"
+
+common=(zsh p10k git tmux lazy-tmux mise nvim yazi just bin)
+
+case "${1:-}" in
+laptop)
+pkgs=("${common[@]}" topgrade ptpython opencode cortexkit
+ghostty i3 rofi pipewire sioyek tridactyl hints bin-desktop)
+;;
+server)
+pkgs=("${common[@]}")
+;;
+*)
+echo "usage: $0 laptop|server [-n]" >&2
+exit 1
+;;
+esac
+shift
+
+# --restow: re-link cleanly (also removes links to files you moved/deleted)
+
+stow --restow --target="$HOME" "$@" "${pkgs[@]}"
+echo "Linked: ${pkgs[*]}"
