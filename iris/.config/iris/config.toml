@@ -1,0 +1,48 @@
+# ~/.config/iris/config.toml
+# iris configuration file
+
+[core]
+version = 1  # config schema version
+shell = ""  # "zsh", "bash", "fish", or empty for auto-detect
+shell-login = false  # run shell as a login shell (also: iris --shell-login)
+mode = "last"  # "last", "spec", or "history"
+debug = false  # verbose logging to iris.log (also: iris -d)
+expand-alias = true  # expand aliases on space and in suggestions
+auto-execute = false  # run suggestion immediately instead of inserting it
+auto-close = false  # automatically close brackets and quotes (conflicts with shell autopair plugins)
+atuin-history = 0  # 0 = IRIS history, 1 = atuin, 2 = both
+atuin-db-path = ""  # path to atuin's history.db, empty = use default
+cobra-probe-enabled = true  # fall back to probing cobra binaries for completions
+spec-in-history = true  # include spec suggestions while in history mode
+navigate-closed = "history"  # menu closed: "history" browses iris history, "shell" hands the key to the shell (atuin)
+
+[ui]
+style = "modern"  # "modern" or "classic"
+ghost-text = 1  # 0 = off, 1 = menu + ghost text, 2 = ghost text only
+hidden-files = false  # include dotfiles in suggestions
+max-suggestions = 100  # max suggestions ranked before display
+max-height = 6  # max visible rows in the menu
+max-width = 0  # menu width: columns (80) or a share ("80%"), 0 = default
+nerd-fonts = true  # use nerd-font icons
+
+[git]
+filter-active-branch = true
+deduplicate-branches = true
+
+[updater]
+check-on-startup = true  # check for updates on startup
+channel = "stable"  # "stable" or "nightly"
+check-interval = "24h"  # min time between update checks
+auto-update = 0  # 0 = off, 1 = auto-install, 2 = confirm first
+
+[zoxide]
+extend-cd = true  # complete `cd` from zoxide's database, not just the current directory
+
+[keybindings]
+toggle-mode = "ctrl+r"  # switch spec/history mode
+toggle-menu = "shift+tab"  # show or hide the suggestion menu
+select = "tab"  # accept the selected suggestion
+navigate-up = "ctrl+p"  # select up, or open history if empty
+navigate-down = "ctrl+n"  # select down, or open history if empty
+navigate-right = "right"  # accept ghost text
+ai-toggle = ""  # trigger on-demand AI suggestion or fix (e.g. "ctrl+x", disabled by default; when set, automatic AI requests on typing are disabled)
