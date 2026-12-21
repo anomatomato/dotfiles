@@ -15,11 +15,11 @@ common=(zsh p10k git tmux lazy-tmux mise nvim yazi just bin)
 
 case "${1:-}" in
 laptop)
-  pkgs=("${common[@]}" topgrade ptpython opencode cortexkit
+  pkgs=("${common[@]}" tmux-desktop topgrade ptpython opencode cortexkit
     ghostty i3 rofi pipewire sioyek tridactyl hints bin-desktop)
   ;;
 server)
-  pkgs=("${common[@]}")
+  pkgs=("${common[@]}" tmux-server)
   ;;
 *)
   echo "usage: $0 laptop|server [-n]" >&2

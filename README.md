@@ -31,7 +31,7 @@ the packages named in `install.sh` are.
 | `zsh`       | `~/.zshrc`             | Zsh with Oh My Zsh, fzf-tab, zoxide, mise                 |
 | `p10k`      | `~/.p10k.zsh`          | Powerlevel10k prompt                                      |
 | `git`       | `~/.gitconfig`         | Git with delta as pager, nvim as editor and merge tool    |
-| `tmux`      | `~/.config/tmux/`      | tmux with TPM plugins (`tmux-ssh.conf` for servers)       |
+| `tmux`      | `~/.config/tmux/`      | Shared tmux config: keys, vi mode, plugins, lazy-tmux     |
 | `lazy-tmux` | `~/.config/lazy-tmux/` | Save and restore tmux sessions                            |
 | `mise`      | `~/.config/mise/`      | Tool list for servers (neovim, tmux, fzf, yazi, eza, ...) |
 | `nvim`      | `~/.config/nvim/`      | Neovim, based on LazyVim                                  |
@@ -43,6 +43,7 @@ the packages named in `install.sh` are.
 
 | Package       | Target                                     | What it is                                                    |
 | ------------- | ------------------------------------------ | ------------------------------------------------------------- |
+| `tmux-desktop` | `~/.config/tmux/conf.d/desktop.conf`      | tmux extras: powerkit status bar, ActivityWatch               |
 | `topgrade`    | `~/.config/topgrade.d/`                    | System-wide updates                                           |
 | `ptpython`    | `~/.config/ptpython/`                      | Python REPL                                                   |
 | `opencode`    | `~/.config/opencode/`                      | OpenCode agents, skills, plugins                              |
@@ -55,6 +56,12 @@ the packages named in `install.sh` are.
 | `tridactyl`   | `~/.config/tridactyl/`                     | Vim keybindings for Firefox                                   |
 | `hints`       | `~/.config/hints/`                         | Keyboard-driven clicking                                      |
 | `bin-desktop` | `~/.local/bin/`                            | Desktop scripts (screen extend, iPad display, rofi-bluetooth) |
+
+### Server only
+
+| Package       | Target                              | What it is                                                  |
+| ------------- | ----------------------------------- | ----------------------------------------------------------- |
+| `tmux-server` | `~/.config/tmux/conf.d/server.conf` | tmux extras: prefix `C-b`, red status bar, nested clipboard |
 
 ## Requirements
 
@@ -85,13 +92,11 @@ shell or editor will print errors on startup.
   MISE_CONFIG_FILE=~/.config/mise/config-ssh.toml mise install
   ```
 
-- [TPM](https://github.com/tmux-plugins/tpm) for tmux plugins:
-
-  ```sh
-  git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-  ```
-
-  Then press `prefix + I` inside tmux.
+- [TPM](https://github.com/tmux-plugins/tpm) for tmux plugins. `tmux.conf`
+  clones it into `~/.config/tmux/plugins/tpm` and installs all plugins on the
+  first start. Later, press `prefix + I` to install newly added plugins.
+- [lazy-tmux](https://github.com/alchemmist/lazy-tmux) on every machine: the shared `tmux.conf`
+  starts its daemon to save and restore sessions.
 
 - `git-lfs`, `delta` (installed by mise)
 
@@ -156,6 +161,32 @@ mv ~/.config/foo ~/dotfiles/foo/.config/
 Add `foo` to `common` or the `laptop` list in `install.sh`, then run
 `./install.sh laptop`.
 
+### Machine-specific settings (shared base + extras)
+
+Two packages cannot provide the same file: if `tmux` and `tmux-server` both
+had a `tmux.conf`, stow would report a conflict. Instead, the shared file loads
+an extra folder, and each machine's package puts its own file there:
+
+```text
+tmux/          .config/tmux/tmux.conf               shared by all machines
+tmux-desktop/  .config/tmux/conf.d/desktop.conf     laptop only
+tmux-server/   .config/tmux/conf.d/server.conf      server only
+```
+
+The end of `tmux.conf` contains:
+
+```tmux
+source-file -q ~/.config/tmux/conf.d/*.conf
+```
+
+`-q` keeps tmux quiet if the folder is missing. The line sits above the TPM
+lines, so `set -g @plugin ...` in `desktop.conf` or `server.conf` still works.
+To try a profile without linking it, stow into a scratch folder:
+
+```sh
+mkdir -p /tmp/test-home && stow -t /tmp/test-home tmux tmux-server
+```
+
 ### Remove a package
 
 ```sh
@@ -176,11 +207,11 @@ readlink -f ~/.zshrc
   if it exists. Keep that file local.
 - `git/.gitconfig` includes `~/.gitconfig-uni` for repositories under the
   university directory. That file is not part of the repository.
-- `tmux/.config/tmux/tmux-ssh.conf` is a lighter tmux config for remote
-  servers. Its header says to copy it over `~/.config/tmux/tmux.conf`, but on a
-  stowed machine that file is a symlink into the repository, so copying would
-  overwrite the laptop config. Load it explicitly instead:
-  `tmux -f ~/.config/tmux/tmux-ssh.conf`.
+- The server uses `C-b` as tmux prefix, the laptop `C-Space`. When tmux runs
+  inside tmux (laptop -> ssh -> server), the two prefixes do not clash.
+- TPM installs plugins into `~/.config/tmux/plugins/`. That folder is a real
+  directory in `$HOME`, not inside this repository, because two packages
+  (`tmux` and `tmux-desktop`/`tmux-server`) share `~/.config/tmux/`.
 
 ## References
 
