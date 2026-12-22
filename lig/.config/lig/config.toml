@@ -29,6 +29,10 @@ git_status_badges = true  # mark what `git add` offers with what's left to stage
 completers = []  # for commands with no spec: ["shell", "argc"], see below
 disabled_commands = []  # never show the popup for these
 
+[update]
+mode = "on"  # "prompt": ask [Y/n] when a new release is out; "reminder": only say so
+days = 7  # days between checks, once on
+
 [colors]  # change any of the theme's: "#rrggbb", a 256-color number, "default"
 selected_bg = "#45475a"
 match_fg = "214"  # also bg, fg, selected_fg, description_fg, border_fg, scrollbar_fg…
