@@ -1,0 +1,40 @@
+[ui]
+theme = "default"  # catppuccin, nord, dracula, gruvbox, tokyonight, light, terminal
+border = "rounded"  # square, none
+icons = "auto"  # nerd, unicode, none
+height = 8  # max rows, or "30%"
+
+[keys]  # `lig keys` shows key names and all configured actions
+accept = ["enter"]
+next = ["down", "ctrl-n"]
+toggle = ["ctrl-b"]
+history = ["ctrl-<"]
+folder_history = ["alt-r"]
+accept_and_run = ["shift-enter"]  # or ["alt-enter"] where Shift+Enter sends a plain Enter
+
+[behavior]
+enter_accepts = "auto"  # "always", "after-space", "never"
+enter_runs_commands = []  # Enter picks and runs in one press, e.g. ["z", "zi"]
+complete_commands = true  # pop up for command names too
+toggle_only = false  # true: open completions only with keys.toggle
+wrap_around = true  # true: Up on the first suggestion goes to the last, not closing
+options_after_dash = ["ls", "cp", "mv", "rm"]  # options only after -; "*" for all
+show_hidden_files = true  # list dot files without typing a dot first
+hide_variable_values = []  # also mask these $VARS' values: ["GH_*", "*_URL"], "*" for all
+# (names with TOKEN, KEY, PASS, SECRET, PAT, PWD… always are)
+online = true  # search package registries as you type
+history = true  # keep the commands that ran, for Ctrl+R
+history_success_only = false  # keep only those that ran without error
+git_status_badges = true  # mark what `git add` offers with what's left to stage
+completers = []  # for commands with no spec: ["shell", "argc"], see below
+disabled_commands = []  # never show the popup for these
+
+[colors]  # change any of the theme's: "#rrggbb", a 256-color number, "default"
+selected_bg = "#45475a"
+match_fg = "214"  # also bg, fg, selected_fg, description_fg, border_fg, scrollbar_fg…
+
+[icons]  # `lig icons` lists the names
+folder = "📁"  # a glyph,
+git-branch = { color = "208" }  # a color,
+"*.rs" = { glyph = "🦀", color = "#dea584" }  # or both; by extension or file name too
+git-added = { glyph = "+", color = "40" }  # Git status badges (git_status_badges)

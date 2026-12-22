@@ -11,7 +11,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-common=(iris git tmux lazy-tmux nvim yazi just bin)
+# not used: iris
+
+common=(lig git tmux lazy-tmux nvim yazi just bin)
 
 case "${1:-}" in
 laptop)
