@@ -13,11 +13,11 @@ cd "$(dirname "$0")"
 
 # not used: iris
 
-common=(lig git tmux lazy-tmux nvim yazi just bin)
+common=(lig git tmux lazy-tmux yazi just bin)
 
 case "${1:-}" in
 laptop)
-  pkgs=("${common[@]}" zsh p10k mise tmux-desktop topgrade ptpython opencode cortexkit
+  pkgs=("${common[@]}" zsh p10k mise nvim tmux-desktop topgrade ptpython opencode cortexkit
     ghostty i3 rofi pipewire sioyek tridactyl hints bin-desktop)
   ;;
 server)
